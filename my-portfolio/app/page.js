@@ -234,7 +234,7 @@ export default function Portfolio() {
         <p className="section-kicker">EXPERIENCE</p>
         <div className="section-heading-row">
           <div>
-            <h2>Cloud operations, made repeatable.</h2>
+            <h2>Making cloud infrastructure work smarter.</h2>
             <p className="experience-role">HCLTech · Analyst, Cloud & DevOps · Oct 2023–Present · Noida, India</p>
           </div>
         </div>
@@ -259,7 +259,7 @@ export default function Portfolio() {
         <div className="section-heading-row">
           <div>
             <p className="section-kicker">PROJECTS</p>
-            <h2>Selected field work</h2>
+            <h2>Automation that delivers at scale.</h2>
           </div>
           <a className="outline-link" href="#contact">
             collaborate
