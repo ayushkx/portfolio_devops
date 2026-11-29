@@ -624,7 +624,7 @@ a {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   margin-top: 3rem;
   background: var(--line);
@@ -644,6 +644,47 @@ a {
   border-color 250ms ease,
   box-shadow 250ms ease,
   background 250ms ease;
+}
+
+.experience-role {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2.5rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem;
+  min-height: 8rem;
+  align-items: start;
+  background: #080808;
+  padding: 1.25rem;
+}
+
+.experience-item span {
+  color: var(--accent);
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.experience-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 
 .project-card:hover {
@@ -778,6 +819,20 @@ a {
   padding-block: clamp(2rem, 5vw, 3.5rem);
 }
 
+.content-section h2.education-title {
+  margin: 0 0 0.6rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.education-details {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
 .award-list {
   display: flex;
   flex-wrap: wrap;
@@ -825,6 +880,10 @@ a {
 
   .about-grid,
   .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-grid {
     grid-template-columns: 1fr;
   }
 }

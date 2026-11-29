@@ -2,9 +2,9 @@ import "./globals.css";
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
-  title: "Ayush Kushwaha | Automation & DevOps Engineer",
+  title: "Ayush Kushwaha | Cloud & DevOps Analyst",
   description:
-    "Portfolio of Ayush Kushwaha, Automation & DevOps Engineer specializing in Ansible, Terraform, Python, ServiceNow, VMware, NetApp, AWS, and Azure.",
+    "Portfolio of Ayush Kushwaha, Cloud & DevOps Analyst at HCLTech, specializing in AWS, Terraform, Ansible, Jenkins, Docker, Kubernetes, and infrastructure automation.",
 };
 
 export default function RootLayout({ children }) {

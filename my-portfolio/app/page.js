@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { label: "ABOUT", href: "#about" },
+  { label: "EXPERIENCE", href: "#experience" },
   { label: "PROJECTS", href: "#projects" },
   { label: "CONTACT", href: "#contact" },
 ];
@@ -12,61 +13,64 @@ const navItems = [
 const metrics = [
   { value: "12", label: "E2E automations" },
   { value: "$55K+", label: "annual savings" },
-  { value: "4.5K+", label: "hours removed" },
+  { value: "4.5K+", label: "manual hours saved yearly" },
   { value: "20+", label: "playbooks" },
 ];
 
 const projects = [
   {
-    title: "Storage Aggregate Utilization",
-    stack: "NetApp REST / Ansible / Python",
+    title: "Infrastructure Automation for NetApp Storage",
+    stack: "Ansible / Python / NetApp REST API / ServiceNow",
     description:
-      "Monitors aggregate utilization, reports threshold breaches, and triggers corrective actions before capacity risk grows.",
-    result: "3,000+ hours saved yearly",
+      "Monitors aggregates against an 85% utilization threshold and automates volume expansion, volume moves, snapshot cleanup, and ServiceNow alerts. Includes JSON parsing, conditional logic, retries, and structured error handling.",
+    result: "$30K+ saved and 3,000+ hours annually",
   },
   {
-    title: "PIR Change Auto-Closure",
-    stack: "ServiceNow / Ansible",
+    title: "CI/CD Pipeline and Scalable Web App on AWS",
+    stack: "Jenkins / Maven / AWS / Tomcat / Java",
     description:
-      "Validates PIR closure rules, closes eligible tasks through APIs, generates reports, and emails the team.",
-    result: "50+ hours saved weekly",
+      "Builds and packages a Java application with Maven, uploads artifacts to S3, and deploys through Elastic Beanstalk. The app uses RDS for MySQL, ElastiCache, and ActiveMQ, with EC2 Auto Scaling behind a load balancer.",
+    result: "Elastic Beanstalk scaling from 2 to 4 instances",
   },
-  {
-    title: "ESXi and VM Hardening",
-    stack: "VMware / Security Automation",
-    description:
-      "Enforces hardening parameters across VM and ESXi layers, then produces compliance evidence after every run.",
-    result: "1 hour to under 5 minutes",
-  },
+];
+
+const experienceHighlights = [
+  "Provision AWS infrastructure with Terraform, including EC2, VPCs, subnets, route tables, security groups, EBS, and S3.",
+  "Support on-premises to AWS migrations and decommissioning, and manage IAM access through role based groups and policies.",
+  "Develop 20+ Ansible playbooks and PowerShell scripts across Windows, Linux, VMware, backup, and NetApp environments.",
+  "Connect Ansible Tower and ServiceNow for API driven ticket updates, validation, reporting, and team notifications.",
+  "Build Docker images and Compose setups; work with Kubernetes manifests, Helm charts, Jenkins pipelines, and AWS deployments.",
+  "Use CloudWatch and Dynatrace for infrastructure monitoring, and troubleshoot issues across Linux, VMware, ServiceNow, NetApp, and automation systems.",
 ];
 
 const skillGroups = [
   {
     title: "Automation",
-    items: ["Ansible", "Tower", "Terraform", "YAML", "JSON"],
+    items: ["Ansible", "Ansible Tower", "Terraform", "YAML", "JSON"],
   },
   {
-    title: "Cloud",
-    items: ["AWS", "Azure", "VMware", "VirtualBox"],
+    title: "AWS",
+    items: ["EC2", "VPC", "S3", "IAM", "EBS", "RDS", "ECR", "CloudWatch"],
   },
   {
-    title: "Scripting",
-    items: ["Python", "Bash", "PowerShell"],
+    title: "CI/CD & Containers",
+    items: ["Jenkins", "Maven", "GitHub Actions", "Docker", "Kubernetes", "Helm"],
   },
   {
-    title: "Platforms",
-    items: ["Linux", "Windows", "Docker", "Kubernetes", "Git"],
+    title: "Scripting & Monitoring",
+    items: ["Python", "Bash", "PowerShell", "Dynatrace", "Prometheus", "Grafana"],
   },
   {
-    title: "Enterprise",
-    items: ["NetApp", "ServiceNow", "GitHub Actions", "VS Code"],
+    title: "Platforms & Enterprise",
+    items: ["Linux", "Windows Server", "VMware", "NetApp ONTAP", "ServiceNow", "REST APIs", "Git"],
   },
 ];
 
 const awards = [
   "AWS Certified Solutions Architect - Associate",
-  "Microsoft Azure Fundamentals",
-  "Automation of the Quarter - HCLTech",
+  "Microsoft Azure Fundamentals (AZ-900)",
+  "Automation of the Quarter - OND'24, HCLTech",
+  "Certificate of Appreciation - JFM'25, HCLTech",
   "Silver Jewel Award - HCLTech",
 ];
 
@@ -75,16 +79,16 @@ const terminalLines = [
   "Ayush Kushwaha",
 
   "$ current_role",
-  "Automation & DevOps Engineer",
+  "Analyst - Cloud & DevOps @ HCLTech",
 
   "$ skills",
-  "Ansible Terraform Python Linux VMware",
+  "AWS Terraform Ansible Jenkins Docker Kubernetes",
 
-  "$ current_focus",
-  "Agentic AI + Infrastructure Automation",
+  "$ experience",
+  "Cloud infrastructure + enterprise automation",
 
-  "$ status",
-  "Building scalable automation systems",
+  "$ based_in",
+  "Noida, India",
 ];
 
 export default function Portfolio() {
@@ -144,7 +148,7 @@ export default function Portfolio() {
             <span className="logo-orbit">
               <span>A</span>
             </span>
-            <span className="brand-word">booting creativity...</span>
+          <span className="brand-word">cloud / automation / delivery</span>
           </a>
 
           <h1>
@@ -167,7 +171,7 @@ export default function Portfolio() {
         </div>
 
         <div className="landing-role">
-          <strong>Automation & DevOps</strong>
+          <strong>Analyst · Cloud & DevOps</strong>
           <span>
             From <b>IN</b>
           </span>
@@ -206,15 +210,41 @@ export default function Portfolio() {
         </div>
         <div className="about-copy">
           <p>
-            I am Ayush Kushwaha, an Automation & DevOps Analyst at HCLTech with
-            2.5+ years of experience across Ansible, Terraform, Python,
-            ServiceNow, VMware, NetApp, AWS, Azure, Linux, and Windows.
+            I am Ayush Kushwaha, a Cloud & DevOps Analyst at HCLTech with 3
+            years of experience supporting cloud infrastructure, infrastructure
+            as code, configuration management, CI/CD, containers, monitoring,
+            and production operations.
           </p>
           <p>
-            The creative angle is simple: build systems that feel invisible when
-            they work. Fewer manual tickets, faster hardening, cleaner reports,
-            and repeatable infrastructure changes.
+            I work across AWS, Terraform, Ansible, Jenkins, Docker, Kubernetes,
+            VMware, NetApp, Linux, Windows, and ServiceNow, with a focus on
+            reliable deployments and reducing repetitive operational work.
           </p>
+        </div>
+      </motion.section>
+
+      <motion.section
+        id="experience"
+        className="content-section experience-section"
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+      >
+        <p className="section-kicker">EXPERIENCE</p>
+        <div className="section-heading-row">
+          <div>
+            <h2>Cloud operations, made repeatable.</h2>
+            <p className="experience-role">HCLTech · Analyst, Cloud & DevOps · Oct 2023–Present · Noida, India</p>
+          </div>
+        </div>
+        <div className="experience-grid">
+          {experienceHighlights.map((highlight, index) => (
+            <article className="experience-item" key={highlight}>
+              <span>0{index + 1}</span>
+              <p>{highlight}</p>
+            </article>
+          ))}
         </div>
       </motion.section>
 
@@ -341,7 +371,9 @@ export default function Portfolio() {
       </section>
 
       <section className="content-section awards-section">
-        <p className="section-kicker">SIGNALS</p>
+        <p className="section-kicker">EDUCATION & RECOGNITION</p>
+        <h2 className="education-title">JSS Academy of Technical Education</h2>
+        <p className="education-details">B.Tech, Electronics and Communication Engineering · 2019–2023 · Noida, India</p>
         <div className="award-list">
           {awards.map((award) => (
             <span key={award}>{award}</span>
